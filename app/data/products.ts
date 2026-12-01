@@ -4,8 +4,8 @@ export type Product = {
   category: string;
   price: number;
   description: string;
+  image: string;
   color: string;
-  symbol: string;
   badge?: string;
 };
 
@@ -17,8 +17,8 @@ export const products: Product[] = [
     price: 88,
     description:
       "A light, all-day pack with a clever place for everything and room for one more detour.",
+    image: "/products/trail-daypack.svg",
     color: "#d7e1cc",
-    symbol: "🎒",
     badge: "Bestseller",
   },
   {
@@ -28,8 +28,8 @@ export const products: Product[] = [
     price: 32,
     description:
       "Double-wall stainless steel keeps your coffee warm from first light to trailhead.",
+    image: "/products/shoreline-flask.svg",
     color: "#f0d4b8",
-    symbol: "♨",
   },
   {
     id: "weekender-tent",
@@ -38,8 +38,8 @@ export const products: Product[] = [
     price: 248,
     description:
       "A two-person home base that sets up quickly, so you can spend more time out there.",
+    image: "/products/weekender-tent.svg",
     color: "#e5d7a8",
-    symbol: "⛺",
     badge: "New",
   },
   {
@@ -49,8 +49,8 @@ export const products: Product[] = [
     price: 36,
     description:
       "An easy-fitting cotton cap with a curved brim for sunny miles and slow mornings.",
+    image: "/products/summit-cap.svg",
     color: "#d9d4e4",
-    symbol: "🧢",
   },
   {
     id: "camp-mug",
@@ -59,8 +59,8 @@ export const products: Product[] = [
     price: 44,
     description:
       "Two sturdy enamel mugs, ready for coffee at camp or a little fresh air at home.",
+    image: "/products/camp-mug.svg",
     color: "#e7c7c2",
-    symbol: "☕",
   },
   {
     id: "coast-blanket",
@@ -69,8 +69,8 @@ export const products: Product[] = [
     price: 74,
     description:
       "A soft, packable blanket for breezy beach afternoons and one-more-story campfires.",
+    image: "/products/coast-blanket.svg",
     color: "#c5dce0",
-    symbol: "🧺",
   },
   {
     id: "field-binoculars",
@@ -79,8 +79,8 @@ export const products: Product[] = [
     price: 118,
     description:
       "Bring the faraway a little closer, from backyard birdwatching to big-sky weekends.",
+    image: "/products/field-binoculars.svg",
     color: "#d1d8b8",
-    symbol: "🔭",
   },
   {
     id: "pocket-lantern",
@@ -89,8 +89,8 @@ export const products: Product[] = [
     price: 52,
     description:
       "A warm, dimmable glow in a compact lantern that makes every campsite feel like yours.",
+    image: "/products/pocket-lantern.svg",
     color: "#f0d2a4",
-    symbol: "🏮",
     badge: "Staff pick",
   },
 ];

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import LazyReviews from "../../components/LazyReviews";
 import { getProduct, products } from "../../data/products";
 
 type ProductPageProps = {
@@ -19,10 +22,31 @@ export async function generateMetadata({
 
   return {
     title: product ? `${product.name} | Shipyard Supply` : "Product not found",
+    description: product
+      ? `${product.description} Shop ${product.name} from Shipyard Supply.`
+      : "Explore thoughtful outdoor essentials from Shipyard Supply.",
   };
 }
 
-export default async function ProductPage({ params }: ProductPageProps) {
+function ProductLoading() {
+  return (
+    <div
+      className="product-detail product-detail--loading"
+      role="status"
+      aria-label="Loading product details"
+    >
+      <div className="product-detail__loading-art" />
+      <div className="product-detail__loading-content">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+    </div>
+  );
+}
+
+async function ProductDetails({ params }: ProductPageProps) {
   const { id } = await params;
   const product = getProduct(id);
 
@@ -31,16 +55,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   return (
-    <main className="detail-page">
-      <Link className="back-link" href="/#shop">
-        <span aria-hidden="true">←</span> Back to the collection
-      </Link>
+    <>
       <div className="product-detail">
         <div
           className="product-detail__art"
           style={{ backgroundColor: product.color }}
         >
-          <span aria-hidden="true">{product.symbol}</span>
+          <Image
+            src={product.image}
+            alt={product.name}
+            width={900}
+            height={945}
+            sizes="(max-width: 700px) 88vw, 48vw"
+            className="product-detail__image"
+            preload
+          />
         </div>
         <div className="product-detail__content">
           <p className="eyebrow">{product.category}</p>
@@ -55,6 +84,20 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </p>
         </div>
       </div>
+      <LazyReviews />
+    </>
+  );
+}
+
+export default function ProductPage({ params }: ProductPageProps) {
+  return (
+    <main className="detail-page">
+      <Link className="back-link" href="/#shop">
+        <span aria-hidden="true">←</span> Back to the collection
+      </Link>
+      <Suspense fallback={<ProductLoading />}>
+        <ProductDetails params={params} />
+      </Suspense>
     </main>
   );
 }

@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import { ProductCard } from "./components/ProductCard";
 import { products } from "./data/products";
+
+export const metadata: Metadata = {
+  title: "Shipyard Supply | Good gear for outside",
+  description:
+    "Thoughtful outdoor essentials for the trails, the shoreline, and everywhere in between.",
+};
 
 export default function Home() {
   return (
