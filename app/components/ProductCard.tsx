@@ -4,9 +4,10 @@ import type { Product } from "../data/products";
 
 type ProductCardProps = {
   product: Product;
+  preload?: boolean;
 };
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, preload = false }: ProductCardProps) {
   return (
     <Link
       className="product-card"
@@ -19,10 +20,11 @@ export function ProductCard({ product }: ProductCardProps) {
       >
         <Image
           className="product-card__image"
-          src={product.image}
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${product.image}`}
           alt={product.name}
           fill
           sizes="(max-width: 700px) 44vw, (max-width: 1100px) 30vw, 22vw"
+          preload={preload}
         />
         {product.badge && (
           <span className="product-card__badge">{product.badge}</span>
