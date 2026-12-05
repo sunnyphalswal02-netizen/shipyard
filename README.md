@@ -9,8 +9,9 @@ https://sunnyphalswal02-netizen.github.io/shipyard/
 
 ## Lighthouse
 
-Mobile Lighthouse Performance: **100** on the optimized production build.
-The report was run against the built app, not the development server.
+Mobile Lighthouse Performance: **100** on the deployed GitHub Pages site
+(LCP 1.1 s, CLS 0). The report was run against the live URL, not the development
+server, and showed no performance opportunities.
 
 ![Mobile Lighthouse Performance report](./docs/lighthouse-performance.png)
 
